@@ -1,0 +1,13 @@
+DECLARE
+    N1 NUMBER;
+    N2 NUMBER;
+BEGIN
+    N1 := &N1;
+    N2 := &N2;
+    IF TRUNC(N1/N2) = (N1/N2) THEN 
+        DBMS_OUTPUT.PUT_LINE('DIVISIBLE ');
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('NOT DIVISIBLE');
+    END IF;
+END;
+/

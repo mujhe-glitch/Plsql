@@ -1,0 +1,222 @@
+SQL> REM SQL DATA TYPES
+SQL>
+SQL> REM CHAR VARCHAR NVARCHAR2
+SQL>
+SQL> REM NUMBER
+SQL>
+SQL> REM DATA
+SQL>
+SQL> REM DATE
+SQL>
+SQL> REM TIMESTAMP
+SQL>
+SQL> REM TIMESTAMP WITH TIME ZONE
+SQL>
+SQL> REM TIMESTAMP WITH LOCAL TIME ZONE
+SQL>
+SQL> REM INTERVAL DAY TO SECOND
+SQL>
+SQL> REM INTERVAL YEAR TO MONTH
+SQL>
+SQL> REM BFILE
+SQL>
+SQL> REM BINARY_INTEGER , PLS_INTEGER
+SQL>
+SQL> REM BINARY_INTEGER , PLS_INTEGER : -2147483648 T0 +2147483647
+SQL>
+SQL> SELECT POWER(2,20) FROM DUAL;
+
+POWER(2,20)
+-----------
+    1048576
+
+SQL> SELECT POWER(2,32) FROM DUAL;
+
+POWER(2,32)
+-----------
+ 4294967296
+
+SQL> SELECT POWER(2,31) FROM DUAL;
+
+POWER(2,31)
+-----------
+ 2147483648
+
+SQL> REM BINARY_FLOAT , BINARY_DOUBLE : EXPONENT FORMAT
+SQL>
+SQL> REM REAL , INT , FLOAT , DOUBLE_PRECISION
+SQL>
+SQL> REM BOOLEAN : TRUE/FALSE/NULL
+SQL>
+SQL>
+SQL>
+SQL> DECLARE
+  2
+  3  .
+SQL>
+SQL> DECLARE
+  2    N1 NUMBER := 10;
+  3    BEGIN
+  4      DBMS_OUTPUT.PUT_LINE(N1);
+  5      DECLARE
+  6         N2 NUMBER := 20;
+  7      BEGIN
+  8         DBMS_OUTPUT.PUT_LINE(N1);
+  9         DBMS_OUTPUT.PUT_LINE(N2);
+ 10      END;
+ 11    DBMS_OUTPUT.PUT_LINE(N1);
+ 12  END;
+ 13  /
+10
+10
+20
+10
+
+PL/SQL procedure successfully completed.
+
+SQL> DECLARE
+  2    N1 NUMBER := 10;
+  3    BEGIN
+  4      DBMS_OUTPUT.PUT_LINE(N1);
+  5      DECLARE
+  6         N2 NUMBER := 20;
+  7      BEGIN
+  8         DBMS_OUTPUT.PUT_LINE(N1);
+  9         DBMS_OUTPUT.PUT_LINE(N2);
+ 10      END;
+ 11         DBMS_OUTPUT.PUT_LINE(N1);
+ 12         DBMS_OUTPUT.PUT_LINE(N2);
+ 13  END;
+ 14  /
+       DBMS_OUTPUT.PUT_LINE(N2);
+                            *
+ERROR at line 12:
+ORA-06550: line 12, column 29:
+PLS-00201: identifier 'N2' must be declared
+ORA-06550: line 12, column 8:
+PL/SQL: Statement ignored
+
+
+SQL> DECLARE
+  2    N1 NUMBER := 10;
+  3    N3 NUMBER;
+  4    BEGIN
+  5      DBMS_OUTPUT.PUT_LINE(N1);
+  6      DECLARE
+  7         N2 NUMBER := 20;
+  8      BEGIN
+  9         DBMS_OUTPUT.PUT_LINE(N1);
+ 10         DBMS_OUTPUT.PUT_LINE(N2);
+ 11         N3 := N2;
+ 12      END;
+ 13         DBMS_OUTPUT.PUT_LINE(N1);
+ 14         DBMS_OUTPUT.PUT_LINE(N3);
+ 15  END;
+ 16  /
+10
+10
+20
+10
+20
+
+PL/SQL procedure successfully completed.
+
+SQL> VAR N4 NUMBER
+SQL>
+SQL> DECLARE
+  2    N1 NUMBER := 10;
+  3    N3 NUMBER;
+  4    BEGIN
+  5      DBMS_OUTPUT.PUT_LINE(N1);
+  6      DECLARE
+  7         N2 NUMBER := 20;
+  8      BEGIN
+  9         DBMS_OUTPUT.PUT_LINE(N1);
+ 10         DBMS_OUTPUT.PUT_LINE(N2);
+ 11         N3 := N2;
+ 12         :N4 := N2;
+ 13      END;
+ 14         DBMS_OUTPUT.PUT_LINE(N1);
+ 15         DBMS_OUTPUT.PUT_LINE(N3);
+ 16         DBMS_OUTPUT.PUT_LINE(:N4);
+ 17  END;
+ 18  /
+10
+10
+20
+10
+20
+20
+
+PL/SQL procedure successfully completed.
+
+SQL>
+SQL>
+SQL> BEGIN
+  2    DBMS_OUTPUT.PUT_LINE(:N4);
+  3  END;
+  4  /
+20
+
+PL/SQL procedure successfully completed.
+
+SQL> VAR N4 NUMBER
+SQL>
+SQL> BEGIN
+  2    DBMS_OUTPUT.PUT_LINE(:N4);
+  3  END;
+  4  /
+
+
+PL/SQL procedure successfully completed.
+
+SQL>
+SQL> <<B1>>
+  2  DECLARE
+  3    N1 NUMBER := 10;
+  4  BEGIN
+  5    DBMS_OUTPUT.PUT_LINE(N1);
+  6    DECLARE
+  7      N1 NUMBER := 20;
+  8    BEGIN
+  9      DBMS_OUTPUT.PUT_LINE(N1);
+ 10      DBMS_OUTPUT.PUT_LINE(B1.N1);
+ 11    END;
+ 12    DBMS_OUTPUT.PUT_LINE(N1);
+ 13  END;
+ 14  /
+10
+20
+10
+10
+
+PL/SQL procedure successfully completed.
+
+SQL> <<B1>>
+  2  DECLARE
+  3    N1 NUMBER := 10;
+  4  BEGIN
+  5    DBMS_OUTPUT.PUT_LINE(N1);
+  6    <<B2>>
+  7    DECLARE
+  8      N1 NUMBER := 20;
+  9    BEGIN
+ 10      DBMS_OUTPUT.PUT_LINE(N1);
+ 11      DBMS_OUTPUT.PUT_LINE(B1.N1);
+ 12      DBMS_OUTPUT.PUT_LINE(B2.N1);
+ 13    END;
+ 14    DBMS_OUTPUT.PUT_LINE(N1);
+ 15    DBMS_OUTPUT.PUT_LINE(B1.N1);
+ 16    DBMS_OUTPUT.PUT_LINE(B2.N1);
+ 17  END;
+ 18  /
+  DBMS_OUTPUT.PUT_LINE(B2.N1);
+                          *
+ERROR at line 16:
+ORA-06550: line 16, column 27:
+PLS-00219: label 'B2' reference is out of scope
+ORA-06550: line 16, column 3:
+PL/SQL: Statement ignored
+
+
+SQL>

@@ -1,0 +1,12 @@
+/*
+ASK FOR THE NUMBER AND DISPLAY TABLE
+*/
+
+DECLARE 
+    N NUMBER := '&NUMBER';
+BEGIN
+    FOR I IN 1 .. 10 LOOP
+        DBMS_OUTPUT.PUT_LINE(N ||' * '||I||' = '||(N*I));
+    END LOOP;
+END;
+/

@@ -1,0 +1,487 @@
+
+SQL*Plus: Release 12.2.0.1.0 Production on Tue Aug 19 12:07:47 2025
+
+Copyright (c) 1982, 2016, Oracle.  All rights reserved.
+
+Enter user-name: SCOTT/TIGER
+Last Successful login time: Mon Aug 18 2025 12:06:58 +05:30
+
+Connected to:
+Oracle Database 12c Enterprise Edition Release 12.2.0.1.0 - 64bit Production
+
+SQL> REM SQL DATA TYPES : CHAR VARCHAR NVARCHAR2
+SQL>
+SQL> REM SQL DATA TYPES : NUMBER
+SQL>
+SQL> REM SQL DATA TYPES : DATE TIMESTAMP      TIMESTAMP WITH TIME ZONE         TIMESTAMP WITH LOCAL TIME ZONE
+SQL>
+SQL> REM SQL DATA TYPES : INTERVAL DAY TO SECOND               INTERVAL YEAR TO MONTH
+SQL>
+SQL> REM SQL DATA TYPES : BFILE
+SQL>
+SQL>
+SQL> REM PLSQL : BINARY_INTEGER PLS_INTEGER
+SQL>
+SQL> REM PLSQL : BINARY_FLOAT PLS_DOUBLE
+SQL>
+SQL> REM BOOLEAN
+SQL>
+SQL>
+SQL>
+SQL> DECLARE
+  2     BI BINARY_INTEGER := 10;
+  3     PI PLS_INTEGER := 10.6;
+  4  BEGIN
+  5     DBMS_OUTPUT.PUT_LINE('BI : ' || BI);
+  6     DBMS_OUTPUT.PUT_LINE('PI : ' || PI);
+  7  END;
+  8  /
+
+PL/SQL procedure successfully completed.
+
+SQL> SET SERVEROUT ON FORMAT WRA LINES 200 PAGES 24
+SQL>
+SQL> R
+  1  DECLARE
+  2     BI BINARY_INTEGER := 10;
+  3     PI PLS_INTEGER := 10.6;
+  4  BEGIN
+  5     DBMS_OUTPUT.PUT_LINE('BI : ' || BI);
+  6     DBMS_OUTPUT.PUT_LINE('PI : ' || PI);
+  7* END;
+BI : 10
+PI : 11
+
+PL/SQL procedure successfully completed.
+
+SQL> DECLARE
+  2     BF BINARY_FLOAT := 123;
+  3     BD BINARY_DOUBLT := 123.123456;
+  4  BEGIN
+  5     DBMS_OUTPUT.PUT_LINE('BF = ' ||BF);
+  6     DBMS_OUTPUT.PUT_LINE('BD = ' ||BD);
+  7  END;
+  8  .
+SQL>
+SQL>
+SQL> DECLARE
+  2     BF BINARY_FLOAT := 123.222;
+  3     BD BINARY_DOUBLT := 123.123456;
+  4  BEGIN
+  5     DBMS_OUTPUT.PUT_LINE('BF = ' ||BF);
+  6     DBMS_OUTPUT.PUT_LINE('BD = ' ||BD);
+  7  END;
+  8  /
+   BD BINARY_DOUBLT := 123.123456;
+      *
+ERROR at line 3:
+ORA-06550: line 3, column 7:
+PLS-00201: identifier 'BINARY_DOUBLT' must be declared
+ORA-06550: line 3, column 7:
+PL/SQL: Item ignored
+ORA-06550: line 6, column 35:
+PLS-00320: the declaration of the type of this expression is incomplete or malformed
+ORA-06550: line 6, column 4:
+PL/SQL: Statement ignored
+
+
+SQL> DECLARE
+  2     BF BINARY_FLOAT := 123.222;
+  3     BD BINARY_DOUBLE := 123.123456;
+  4  BEGIN
+  5     DBMS_OUTPUT.PUT_LINE('BF = ' ||BF);
+  6     DBMS_OUTPUT.PUT_LINE('BD = ' ||BD);
+  7  END;
+  8  /
+BF = 1.23222E+002
+BD = 1.23123456E+002
+
+PL/SQL procedure successfully completed.
+
+SQL> SELECT SALARY , TO_CHAR(SALARY,'99.999EEEE') FROM EMPLOYEES;
+
+    SALARY TO_CHAR(SAL
+---------- -----------
+     24000   2.400E+04
+     17000   1.700E+04
+     17000   1.700E+04
+      9000   9.000E+03
+      6000   6.000E+03
+      4200   4.200E+03
+      5800   5.800E+03
+      3500   3.500E+03
+      3100   3.100E+03
+      2600   2.600E+03
+      2500   2.500E+03
+     10500   1.050E+04
+     11000   1.100E+04
+      8600   8.600E+03
+      7000   7.000E+03
+      4400   4.400E+03
+     13000   1.300E+04
+      6000   6.000E+03
+     12000   1.200E+04
+      8300   8.300E+03
+
+20 rows selected.
+
+SQL> DECLARE
+  2     BF BINARY_FLOAT := 123.8888888888;
+  3     BD BINARY_DOUBLE := 123.1111111111111111;
+  4  BEGIN
+  5     DBMS_OUTPUT.PUT_LINE('BF = ' ||BF);
+  6     DBMS_OUTPUT.PUT_LINE('BD = ' ||BD);
+  7  END;
+  8  /
+BF = 1.23888885E+002
+BD = 1.2311111111111111E+002
+
+PL/SQL procedure successfully completed.
+
+SQL> DECLARE
+  2     BF BINARY_FLOAT := 123.8888888888;
+  3     BD BINARY_DOUBLE := 123.1111111111111111;
+  4  BEGIN
+  5     DBMS_OUTPUT.PUT_LINE('BF = ' ||BF);
+  6     DBMS_OUTPUT.PUT_LINE('BD = ' ||BD);
+  7     DBMS_OUTPUT.PUT_LINE('TOTAL = ' || (BF+BD));
+  8  END;
+  9  /
+BF = 1.23888885E+002
+BD = 1.2311111111111111E+002
+TOTAL = 2.4699999660915799E+002
+
+PL/SQL procedure successfully completed.
+
+SQL>    DECLARE
+  2     BF BINARY_FLOAT := 123.8888888888;
+  3     BD BINARY_DOUBLE := 123.1111111111111111;
+  4  BEGIN
+  5     DBMS_OUTPUT.PUT_LINE('BF = ' ||BF);
+  6     DBMS_OUTPUT.PUT_LINE('BD = ' ||BD);
+  7     DBMS_OUTPUT.PUT_LINE('TOTAL = ' || (BF+BD));
+  8     DBMS_OUTPUT.PUT_LINE('BF = ' ||TO_CHAR(BF,'999.999'));
+  9     DBMS_OUTPUT.PUT_LINE('BD = ' ||TO_CHAR(BD,'999.999'));
+ 10     DBMS_OUTPUT.PUT_LINE('TOTAL = ' || TO_CHAR(BF+BD),'9999.9999'));
+ 11  END;
+ 12  /
+   DBMS_OUTPUT.PUT_LINE('TOTAL = ' || TO_CHAR(BF+BD),'9999.9999'));
+                                                                 *
+ERROR at line 10:
+ORA-06550: line 10, column 66:
+PLS-00103: Encountered the symbol ")" when expecting one of the following:
+:= . ( % ;
+The symbol "(" was substituted for ")" to continue.
+
+
+SQL>    DECLARE
+  2     BF BINARY_FLOAT := 123.8888888888;
+  3     BD BINARY_DOUBLE := 123.1111111111111111;
+  4  BEGIN
+  5     DBMS_OUTPUT.PUT_LINE('BF = ' ||BF);
+  6     DBMS_OUTPUT.PUT_LINE('BD = ' ||BD);
+  7     DBMS_OUTPUT.PUT_LINE('TOTAL = ' || (BF+BD));
+  8     DBMS_OUTPUT.PUT_LINE('BF = ' ||TO_CHAR(BF,'999.999'));
+  9     DBMS_OUTPUT.PUT_LINE('BD = ' ||TO_CHAR(BD,'999.999'));
+ 10     DBMS_OUTPUT.PUT_LINE('TOTAL = ' || TO_CHAR(BF+BD,'9999.9999'));
+ 11  END;
+ 12  /
+BF = 1.23888885E+002
+BD = 1.2311111111111111E+002
+TOTAL = 2.4699999660915799E+002
+BF =  123.889
+BD =  123.111
+TOTAL =   247.0000
+
+PL/SQL procedure successfully completed.
+
+SQL> REM DECLARE
+SQL>   B1 BOOLEAN := TrUe;   -- FALSE
+SP2-0734: unknown command beginning "B1 BOOLEAN..." - rest of line ignored.
+SQL>   B2 BOOLEAN := 1 = 2;
+SP2-0734: unknown command beginning "B2 BOOLEAN..." - rest of line ignored.
+SQL>   B3 BOOLEAN := NULL;  -- WILL BE CONSIDERED AS FALSE ONLY ''
+SP2-0734: unknown command beginning "B3 BOOLEAN..." - rest of line ignored.
+SQL>   B4 BOOLEAN;
+SP2-0042: unknown command "B4 BOOLEAN" - rest of line ignored.
+SP2-0044: For a list of known commands enter HELP
+and to leave enter EXIT.
+SQL> BEGIN
+  2    DBMS_OUTPUT.PUT_LINE('B1 = ' || CASE WHEN B1 = TRUE THEN 'TRUE' ELSE 'FALSE' END);
+  3    DBMS_OUTPUT.PUT_LINE('B2 = ' || CASE WHEN B2 = FALSE THEN 'FALSE' ELSE 'TRUE' END);
+  4    DBMS_OUTPUT.PUT_LINE('B3 = ' || CASE WHEN B3 IS NULL THEN 'NULL' ELSE 'NOT NULL' END);
+  5    DBMS_OUTPUT.PUT_LINE('B4 = ' || CASE WHEN B4 IS NULL THEN 'NULL' ELSE 'NOT NULL' END);
+  6
+  7    DBMS_OUTPUT.PUT_LINE('B1 = ' || CASE WHEN B1 THEN 'TRUE' ELSE 'FALSE' END);
+  8    DBMS_OUTPUT.PUT_LINE('B2 = ' || CASE WHEN NOT B2 THEN 'FALSE' ELSE 'TRUE' END);
+  9    DBMS_OUTPUT.PUT_LINE('B3 = ' || CASE WHEN B3 THEN 'TRUE' ELSE 'NULL considerd as FALSE' END);
+ 10    DBMS_OUTPUT.PUT_LINE('B4 = ' || CASE WHEN NOT B4 THEN 'TRUE' ELSE 'NULL considerd as FALSE' END);
+ 11  END;
+ 12  /
+  DBMS_OUTPUT.PUT_LINE('B1 = ' || CASE WHEN B1 = TRUE THEN 'TRUE' ELSE 'FALSE' END);
+                                            *
+ERROR at line 2:
+ORA-06550: line 2, column 45:
+PLS-00357: Table,View Or Sequence reference 'B1' not allowed in this context
+ORA-06550: line 2, column 3:
+PL/SQL: Statement ignored
+ORA-06550: line 3, column 45:
+PLS-00357: Table,View Or Sequence reference 'B2' not allowed in this context
+ORA-06550: line 3, column 3:
+PL/SQL: Statement ignored
+ORA-06550: line 4, column 45:
+PLS-00357: Table,View Or Sequence reference 'B3' not allowed in this context
+ORA-06550: line 4, column 3:
+PL/SQL: Statement ignored
+ORA-06550: line 5, column 45:
+PLS-00201: identifier 'B4' must be declared
+ORA-06550: line 5, column 3:
+PL/SQL: Statement ignored
+ORA-06550: line 7, column 45:
+PLS-00357: Table,View Or Sequence reference 'B1' not allowed in this context
+ORA-06550: line 7, column 3:
+PL/SQL: Statement ignored
+ORA-06550: line 8, column 49:
+PLS-00357: Table,View Or Sequence reference 'B2' not allowed in this context
+ORA-06550: line 8, column 3:
+PL/SQL: Statement ignored
+ORA-06550: line 9, column 45:
+PLS-00357: Table,View Or Sequence reference 'B3' not allowed in this context
+ORA-06550: line 9, column 3:
+PL/SQL: Statement ignored
+ORA-06550: line 10, column 49:
+PLS-00201: identifier 'B4' must be declared
+ORA-06550: line 10, column 3:
+PL/SQL: Statement ignored
+
+
+SQL>
+SQL> DECLARE
+  2    B1 BOOLEAN := TrUe;   -- FALSE
+  3    B2 BOOLEAN := 1 = 2;
+  4    B3 BOOLEAN := NULL;  -- WILL BE CONSIDERED AS FALSE ONLY ''
+  5    B4 BOOLEAN;
+  6  BEGIN
+  7    DBMS_OUTPUT.PUT_LINE('B1 = ' || CASE WHEN B1 = TRUE THEN 'TRUE' ELSE 'FALSE' END);
+  8    DBMS_OUTPUT.PUT_LINE('B2 = ' || CASE WHEN B2 = FALSE THEN 'FALSE' ELSE 'TRUE' END);
+  9    DBMS_OUTPUT.PUT_LINE('B3 = ' || CASE WHEN B3 IS NULL THEN 'NULL' ELSE 'NOT NULL' END);
+ 10    DBMS_OUTPUT.PUT_LINE('B4 = ' || CASE WHEN B4 IS NULL THEN 'NULL' ELSE 'NOT NULL' END);
+ 11
+ 12    DBMS_OUTPUT.PUT_LINE('B1 = ' || CASE WHEN B1 THEN 'TRUE' ELSE 'FALSE' END);
+ 13    DBMS_OUTPUT.PUT_LINE('B2 = ' || CASE WHEN NOT B2 THEN 'FALSE' ELSE 'TRUE' END);
+ 14    DBMS_OUTPUT.PUT_LINE('B3 = ' || CASE WHEN B3 THEN 'TRUE' ELSE 'NULL considerd as FALSE' END);
+ 15    DBMS_OUTPUT.PUT_LINE('B4 = ' || CASE WHEN NOT B4 THEN 'TRUE' ELSE 'NULL considerd as FALSE' END);
+ 16  END;
+ 17  /
+B1 = TRUE
+B2 = FALSE
+B3 = NULL
+B4 = NULL
+B1 = TRUE
+B2 = FALSE
+B3 = NULL considerd as FALSE
+B4 = NULL considerd as FALSE
+
+PL/SQL procedure successfully completed.
+
+SQL> REM DATE : 7 INTERVALS : CENTURY YEAR MONTH DATE/DAY NO. HOUR MINUTE SECOND
+SQL>
+SQL> REM 1 ADD 2 SUBTRACT
+SQL>
+SQL> ALTER SESSION SET NLS_dATE_FORMAT = 'DD-MONTH-RRRR HH24:MI.SS AM DAY';
+ERROR:
+ORA-01818: 'HH24' precludes use of meridian indicator
+
+
+SQL>
+SQL> ALTER SESSION SET NLS_dATE_FORMAT = 'DD-MONTH-RRRR HH24:MI.SS DAY';
+
+Session altered.
+
+SQL>
+SQL> SELECT SYSDATE FROM DUAL;
+
+SYSDATE
+------------------------------------
+19-AUGUST   -2025 12:37.06 TUESDAY
+
+SQL> SELECT SYSDATE , SYSDATE + 1 FROM DUAL;
+
+SYSDATE                              SYSDATE+1
+------------------------------------ ------------------------------------
+19-AUGUST   -2025 12:37.28 TUESDAY   20-AUGUST   -2025 12:37.28 WEDNESDAY
+
+SQL> SELECT SYSDATE , SYSDATE + 1/24 FROM DUAL;
+
+SYSDATE                              SYSDATE+1/24
+------------------------------------ ------------------------------------
+19-AUGUST   -2025 12:37.37 TUESDAY   19-AUGUST   -2025 13:37.37 TUESDAY
+
+SQL> SELECT SYSDATE , SYSDATE + 1/1440 FROM DUAL;
+
+SYSDATE                              SYSDATE+1/1440
+------------------------------------ ------------------------------------
+19-AUGUST   -2025 12:37.45 TUESDAY   19-AUGUST   -2025 12:38.45 TUESDAY
+
+SQL> SELECT SYSDATE , SYSDATE + 1/86400 FROM DUAL;
+
+SYSDATE                              SYSDATE+1/86400
+------------------------------------ ------------------------------------
+19-AUGUST   -2025 12:37.54 TUESDAY   19-AUGUST   -2025 12:37.55 TUESDAY
+
+SQL> SELECT SYSDATE , SYSDATE + 7 FROM DUAL;
+
+SYSDATE                              SYSDATE+7
+------------------------------------ ------------------------------------
+19-AUGUST   -2025 12:38.14 TUESDAY   26-AUGUST   -2025 12:38.14 TUESDAY
+
+SQL>
+SQL> SELECT SYSDATE , SYSDATE + 7*37 FROM DUAL;
+
+SYSDATE                              SYSDATE+7*37
+------------------------------------ ------------------------------------
+19-AUGUST   -2025 12:38.22 TUESDAY   05-MAY      -2026 12:38.22 TUESDAY
+
+SQL> REM 1 WEEK = 7 DAYS
+SQL>
+SQL> REM 1 DAY = 24 HOURS
+SQL>
+SQL> REM 1 DAY = 24 HOURS = 1440 MINUTES
+SQL>
+SQL> REM 1 DAY = 24 HOURS = 1440 MINUTES = 86400 SECONDS
+SQL>
+SQL>
+SQL>
+SQL> REM 1 MONTH =
+SQL>
+SQL>
+SQL> REM ADD_MONTHS :
+SQL>
+SQL> REM MONTH , QUARTER , YEAR , CENTURY
+SQL>
+SQL> REM SMALL INTERVALS : WEEK DAY HOUR MINUTE SECOND FRACTIONAL SECOND
+SQL>
+SQL> REM BIG INTERVAL : MONTH , QUARTER , YEAR , CENTURY
+SQL>
+SQL> SELECT SYSDATE , ADD_MONTHS(SYSDATE,1) FROM DUAL;
+
+SYSDATE                              ADD_MONTHS(SYSDATE,1)
+------------------------------------ ------------------------------------
+19-AUGUST   -2025 12:41.16 TUESDAY   19-SEPTEMBER-2025 12:41.16 FRIDAY
+
+SQL> SELECT SYSDATE , ADD_MONTHS(SYSDATE,3) FROM DUAL;
+
+SYSDATE                              ADD_MONTHS(SYSDATE,3)
+------------------------------------ ------------------------------------
+19-AUGUST   -2025 12:41.23 TUESDAY   19-NOVEMBER -2025 12:41.23 WEDNESDAY
+
+SQL> SELECT SYSDATE , ADD_MONTHS(SYSDATE,3*14) FROM DUAL;
+
+SYSDATE                              ADD_MONTHS(SYSDATE,3*14)
+------------------------------------ ------------------------------------
+19-AUGUST   -2025 12:41.30 TUESDAY   19-FEBRUARY -2029 12:41.30 MONDAY
+
+SQL> SELECT SYSDATE , ADD_MONTHS(SYSDATE,12) FROM DUAL;
+
+SYSDATE                              ADD_MONTHS(SYSDATE,12)
+------------------------------------ ------------------------------------
+19-AUGUST   -2025 12:41.40 TUESDAY   19-AUGUST   -2026 12:41.40 WEDNESDAY
+
+SQL> SELECT SYSDATE , ADD_MONTHS(SYSDATE,12*35) FROM DUAL;
+
+SYSDATE                              ADD_MONTHS(SYSDATE,12*35)
+------------------------------------ ------------------------------------
+19-AUGUST   -2025 12:41.45 TUESDAY   19-AUGUST   -2060 12:41.45 THURSDAY
+
+SQL> SELECT SYSDATE , ADD_MONTHS(SYSDATE,12*100) FROM DUAL;
+
+SYSDATE                              ADD_MONTHS(SYSDATE,12*100)
+------------------------------------ ------------------------------------
+19-AUGUST   -2025 12:41.52 TUESDAY   19-AUGUST   -2125 12:41.52 SUNDAY
+
+SQL> SELECT SYSDATE , ADD_MONTHS(SYSDATE,12*100*3) FROM DUAL;
+
+SYSDATE                              ADD_MONTHS(SYSDATE,12*100*3)
+------------------------------------ ------------------------------------
+19-AUGUST   -2025 12:41.55 TUESDAY   19-AUGUST   -2325 12:41.55 WEDNESDAY
+
+SQL> REM TIMESTAMP : FRACTIONAL SECONDS
+SQL>
+SQL> REM TIMESTAMP WITH TIME ZONE : TIME ZONE
+SQL>
+SQL> REM TIMESTAMP WITH LOCAL TIME ZONE : WILL CONVERT ALL DATA IN THE TIMEZONE FROM WHICH THE REQUEST IS RAISED.
+SQL>
+SQL>
+SQL>
+SQL> REM SMALL INTERVAL : INTERVAL DAY TO SECOND : DAY HOUR MINUTE SECOND FRACTIONAL SECOND
+SQL>
+SQL> SELECT SYSTIMESTAMP , SYSTIMESTAMP + 1 + 2/24 +3/1440 + 4/86400 FROM DUAL;
+
+SYSTIMESTAMP                                                                SYSTIMESTAMP+1+2/24+3/1440+4/86400
+--------------------------------------------------------------------------- ------------------------------------
+19-AUG-25 12.45.07.745000 PM +05:30                                         20-AUGUST   -2025 14:48.11 WEDNESDAY
+
+SQL> SELECT SYSTIMESTAMP , SYSTIMESTAMP + TO_DSINTERVAL('1 2:3:4.0')FROM DUAL;
+
+SYSTIMESTAMP                                                                SYSTIMESTAMP+TO_DSINTERVAL('12:3:4.0')
+--------------------------------------------------------------------------- ---------------------------------------------------------------------------
+19-AUG-25 12.46.57.497000 PM +05:30                                         20-AUG-25 02.50.01.497000000 PM +05:30
+
+SQL> REM INTERVAL DAY TO SECOND
+SQL>
+SQL> ERM IDTS INTERVAL DAY TO SECOND := TO_DSINTERVAL('1 2:3:4.0');
+SP2-0734: unknown command beginning "ERM IDTS I..." - rest of line ignored.
+SQL>
+SQL> REM IDTS INTERVAL DAY TO SECOND := TO_DSINTERVAL('1 2:3:4.0');
+SQL>
+SQL>
+SQL> SELECT SYSDATE , ADD_MONTHS(SYSDATE,15) FROM DUAL;
+
+SYSDATE                              ADD_MONTHS(SYSDATE,15)
+------------------------------------ ------------------------------------
+19-AUGUST   -2025 12:49.51 TUESDAY   19-NOVEMBER -2026 12:49.51 THURSDAY
+
+SQL> SELECT SYSDATE , SYSDATE + TO_YMINTERVAL('1-3') FROM DUAL;
+
+SYSDATE                              SYSDATE+TO_YMINTERVAL('1-3')
+------------------------------------ ------------------------------------
+19-AUGUST   -2025 12:50.28 TUESDAY   19-NOVEMBER -2026 12:50.28 THURSDAY
+
+SQL> REM IYTM INTERVAL YEAR TO MONTH := TO_YMINTERVAL('1-3');
+SQL>
+SQL> SELECT LOCALTIMETSTAMP FROM DUAL;
+SELECT LOCALTIMETSTAMP FROM DUAL
+       *
+ERROR at line 1:
+ORA-00904: "LOCALTIMETSTAMP": invalid identifier
+
+
+SQL> SELECT LOCALTIMESTAMP FROM DUAL;
+
+LOCALTIMESTAMP
+---------------------------------------------------------------------------
+19-AUG-25 12.54.39.912000 PM
+
+SQL> SELECT CURRENT_TIMESTAMP FROM DUAL;
+
+CURRENT_TIMESTAMP
+---------------------------------------------------------------------------
+19-AUG-25 12.54.54.208000 PM +05:30
+
+SQL> SELECT SYSTIMESTAMP FROM DUAL;
+
+SYSTIMESTAMP
+---------------------------------------------------------------------------
+19-AUG-25 12.55.22.944000 PM +05:30
+
+SQL> STA E:\PL2-5.SQL
+TS = 19-AUG-25 12.57.08.813000 PM
+IDTS = +004 05:06:07.800000
+IYTM = -005-11
+23-AUG-25 06.03.16.613000000 PM
+19-SEP-19 12.57.08.813000000 PM
+23-SEP-19 06.03.16.613000000 PM
+
+PL/SQL procedure successfully completed.
+
+SQL>

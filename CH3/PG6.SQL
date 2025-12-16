@@ -1,0 +1,15 @@
+-- ASK FOR AN ALPHABET AND DISPLAY CONSONENT OR VOWEL
+
+DECLARE
+    N1 CHAR;
+BEGIN 
+    N1 := UPPER('&CHAR');
+    IF N1 BETWEEN 'A' AND 'Z' THEN 
+        IF N1 IN ('A','E','O','U','I') THEN
+            DBMS_OUTPUT.PUT_LINE('VOWEL');
+        ELSE
+            DBMS_OUTPUT.PUT_LINE('CONSONENT');
+        END IF;
+    END IF;
+END;
+/

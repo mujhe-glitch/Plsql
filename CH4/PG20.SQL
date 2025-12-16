@@ -1,0 +1,34 @@
+/*
+REM DIAMOND 
+
+
+        HG
+	   SHGA
+	  ESHGAN
+	 NESHGANE
+	ANESHGANES
+   GANESHGANESH
+	ANESHGANES
+	 NESHGANE
+	  ESHGAN
+	   SHGA
+	    HG
+
+*/
+
+DECLARE
+    T VARCHAR(50) := '&NAME';
+    L NUMBER := LENGTH(T);
+    C NUMBER := 1;
+BEGIN
+    WHILE C <= L LOOP
+        DBMS_OUTPUT.PUT_LINE(LPAD(SUBSTR(T,-C),L)||SUBSTR(T,1,C));
+        C := C+1;
+    END LOOP;
+    C := L - 1;
+    WHILE C >= 1 LOOP
+        DBMS_OUTPUT.PUT_LINE(LPAD(SUBSTR(T,-C),L) || SUBSTR(T,1,C));
+        C := C - 1;
+    END LOOP;
+END;
+/

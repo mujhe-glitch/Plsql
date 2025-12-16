@@ -1,0 +1,47 @@
+-- DECLARE A CURSOR WHICH WILL HOLD DATA OF EMPLOYEES WHO WORKS IN DEPARMENT 90
+
+-- IT SHOULD HOLD FIRST_NAME , JOB_ID , HIRE_DATE , SALARY VALUES.
+
+-- IT SHOULD DISPLAY FIRST_NAME , JOB_ID , HIRE_DATE , SALARY , YEARLY_SALARY
+
+-- AT THE END IT SHOULD ALSO DISPLAY SUM OF SALARY COLUMN AND SUM OF YEARLY_SALARY COLUMN.
+
+-- (DON'T USE SUMMARY FUNCTION)
+
+----------------------------------------------------------------------
+FIRST NAME       JOB          HIRE DATE       SALARY     YEARLY SALARY
+----------------------------------------------------------------------
+Steven           AD_PRES      17-JUL-87        24000            288000
+Neena            AD_VP        21-JUN-98        17000            204000
+----------------------------------------------------------------------
+TOTAL SALARY                                   41000            492000
+----------------------------------------------------------------------
+
+DECLARE 
+    CURSOR C1 IS SELECT FIRST_NAME , JOB_ID , HIRE_DATE , SALARY  FROM EMPLOYEES WHERE DEPARTMENT_ID = 90;
+    FNM EMPLOYEES.FIRST_NAME%TYPE;
+    JI EMPLOYEES.JOB_ID%TYPE;
+    HD EMPLOYEES.HIRE_DATE%TYPE;
+    SAL EMPLOYEES.SALARY%TYPE;
+    YSAL NUMBER;
+    TOTAL_SAL NUMBER := 0;
+    TOTAL_YEAR NUMBER := 0;
+BEGIN 
+    DBMS_OUTPUT.PUT_LINE(RPAD('-',67,'-'));
+    DBMS_OUTPUT.PUT_LINE(RPAD('FIRST NAME',15)||RPAD('JOB ID',12)||RPAD('HIRE DATE',15)||RPAD('SALARY',12)||RPAD('YEARLY SALARY',15));
+    DBMS_OUTPUT.PUT_LINE(RPAD('-',67,'-'));
+    OPEN C1;
+    LOOP 
+        FETCH C1 INTO FNM,JI,HD,SAL;
+        EXIT WHEN C1%NOTFOUND;
+        YSAL := SAL*12;
+        TOTAL_SAL := TOTAL_SAL + SAL;
+        TOTAL_YEAR := TOTAL_YEAR + YSAL;
+        DBMS_OUTPUT.PUT_LINE(RPAD(FNM,15)||RPAD(JI,12)||RPAD(HD,15)||RPAD(SAL,12)||RPAD(YSAL,15));
+    END LOOP;
+    CLOSE C1;
+    DBMS_OUTPUT.PUT_LINE(RPAD('-',67,'-'));
+    DBMS_OUTPUT.PUT_LINE(RPAD('TOTAL SALARY',42)||RPAD(TOTAL_SAL,12)||RPAD(TOTAL_YEAR,15));
+    DBMS_OUTPUT.PUT_LINE(RPAD('-',67,'-'));
+END;
+/

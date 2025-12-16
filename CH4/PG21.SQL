@@ -1,0 +1,31 @@
+/*
+REM NEW DIAMOND
+
+     GH
+    GASH
+   GANESH
+  GANENESH
+ GANESANESH
+GANESHGANESH
+ GANESANESH
+  GANENESH
+   GANESH
+    GASH
+     GH
+*/
+DECLARE
+    T VARCHAR(50) := '&NAME';
+    L NUMBER := LENGTH(T);
+    C NUMBER := 1;
+BEGIN
+    WHILE C <= L LOOP
+        DBMS_OUTPUT.PUT_LINE(LPAD(SUBSTR(T,1,C) || SUBSTR(T,-C),L+C));
+        C := C + 1;
+    END LOOP;
+    C := C - 1;
+    WHILE C >= 1 LOOP
+        DBMS_OUTPUT.PUT_LINE(LPAD(SUBSTR(T,1,C) || SUBSTR(T,-C),L+C));
+        C := C - 1;
+    END LOOP;
+END;
+/

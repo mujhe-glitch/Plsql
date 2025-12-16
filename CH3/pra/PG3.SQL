@@ -1,0 +1,39 @@
+DECLARE
+    ENG NUMBER;
+    MAT NUMBER;
+    SCI NUMBER;
+    TOT NUMBER;
+    PER NUMBER(5,2);
+    GRADE VARCHAR(2);
+BEGIN   
+    ENG := &ENG_MARKS;
+    MAT := &MATHS_MARKS;
+    SCI := &SCIENCE_MARKS;
+
+    TOT := ENG + MAT + SCI;
+    PER := TOT/3;
+
+    IF PER >= 90 THEN
+        GRADE := 'A+';
+    ELSIF PER >= 80 THEN
+        GRADE := 'A';
+    ELSIF PER >= 70 THEN
+        GRADE := 'B+';
+    ELSIF PER >= 60 THEN
+        GRADE := 'B';
+    ELSIF PER >= 50 THEN 
+        GRADE := 'C+';
+    ELSE
+        GRADE := 'C';
+    
+    END IF;
+
+    DBMS_OUTPUT.PUT_LINE('ENGLISH ' ||ENG);
+    DBMS_OUTPUT.PUT_LINE('MATHS ' ||MAT);
+    DBMS_OUTPUT.PUT_LINE('SCIENCE ' ||SCI);
+
+    DBMS_OUTPUT.PUT_LINE('TOTAL ' ||TOT);
+    DBMS_OUTPUT.PUT_LINE('PERCENTAGE ' ||PER);
+    DBMS_OUTPUT.PUT_LINE('GRADE ' ||GRADE);
+END;
+/
