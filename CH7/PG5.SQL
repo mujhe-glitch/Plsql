@@ -39,7 +39,7 @@ END;
 
 
 DECLARE
-    v_name VARCHAR2(50) := 'Patel Yash';
+    v_name VARCHAR2(50) := 'Yash Patel';
 BEGIN
     FOR_FULLNAME(v_name);
     DBMS_OUTPUT.PUT_LINE(v_name);
